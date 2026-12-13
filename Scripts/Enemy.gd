@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 @export_category("Movement")
 @export var walk_speed:float = 30.0
-@export var run_speed:float = 100.0
+@export var run_speed:float = 110.0
 @export var stop_distance: float = 10.0
 var speed:float = walk_speed
 var direction: int = 1

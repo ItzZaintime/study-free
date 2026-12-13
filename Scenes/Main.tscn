@@ -74,4 +74,4 @@ metadata/_edit_use_anchors_ = true
 shape = SubResource("RectangleShape2D_8jgkt")
 
 [node name="Enemy" parent="." unique_id=728651796 instance=ExtResource("2_idj7w")]
-position = Vector2(77, 73)
+position = Vector2(77, 83)

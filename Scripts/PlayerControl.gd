@@ -68,10 +68,25 @@ func _physics_process(delta: float) -> void:
 	DEATH_HANDELING()
 	ENEMY_TRAKING()
 	FLIP()
+	ANIMATIONS()
 
 	move_and_slide()
 
 
+
+func ANIMATIONS():
+	if velocity.x == 0 and not is_attacking and not is_dashing:
+		$"Player Shape".play("IDEL")
+	if velocity.x > 0 or velocity.x < 0 and not is_attacking and not is_walking and not is_dashing:
+		if not is_attacking:
+			$"Player Shape".play("RUN")
+	if Input.is_action_just_pressed("Attack"):
+		is_attacking = true
+		$"Player Shape".play("ATTACK")
+		await get_tree().create_timer(0.5).timeout
+		is_attacking = false
+	if is_dashing:
+		$"Player Shape".play("DASH")
 
 func FLIP_HANDELING():
 	if velocity.x > 0:
@@ -98,7 +113,7 @@ func GRAVITY(D):
 
 func MOVEMENT(D, D2):
 	# Movement
-	if Input.is_action_just_pressed("Jump") and jumps_left > 0:
+	if Input.is_action_just_pressed("Jump") and jumps_left > 0 and (is_on_floor() or (is_on_floor() and is_on_wall() or is_on_wall())):
 		jumps_left -= 1
 		velocity.y = jump_force
 		if is_on_wall() and not is_on_floor():
@@ -124,6 +139,11 @@ func MOVEMENT(D, D2):
 		velocity.x = move_toward(velocity.x, D2 * speed, speed * acceleration)
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed * deceleration)
+
+	if velocity.x > 0 and not Input.is_action_just_pressed("Left") and Input.is_action_just_pressed("Right"):
+		velocity.x = -1.0
+	if velocity.x < 0 and not Input.is_action_just_pressed("Right") and Input.is_action_just_pressed("Left"):
+		velocity.x = 1.0
 
 func DASH(D, D2):
 	#reducing the dash timer
@@ -158,15 +178,11 @@ func DEATH():
 	get_tree().quit()
 	pass
 
-func ATTACK():
-	is_attacking = true
-	await get_tree().create_timer(0.1).timeout
-	is_attacking = false
-	pass
-
 func ENEMY_TRAKING():
-	for body in $"Attack Area".get_overlapping_bodies():
-		if body.is_in_group("Enemys"):
-			if Input.is_action_just_pressed("Attack"):
+	if Input.is_action_just_pressed("Attack"):
+		is_attacking = true
+		$"Player Shape".play("ATTACK")
+		for body in $"Attack Area".get_overlapping_bodies():
+			if body.is_in_group("Enemys"):
 				print("Enemy is inside the attack area")
 				body.DAMAGE(enemy_damage)
