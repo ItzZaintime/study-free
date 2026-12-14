@@ -1,8 +1,210 @@
-[gd_scene format=3 uid="uid://dgpxpyifqapno"]
+[gd_scene format=4 uid="uid://dgpxpyifqapno"]
 
 [ext_resource type="Script" uid="uid://7et10dnobm6o" path="res://Scripts/GameManeger.gd" id="1_kln2b"]
 [ext_resource type="PackedScene" uid="uid://bofi865btvhfo" path="res://Scenes/Player .tscn" id="1_r150o"]
 [ext_resource type="PackedScene" uid="uid://dandpeecs1y1" path="res://Scenes/Enemy.tscn" id="2_idj7w"]
+[ext_resource type="PackedScene" uid="uid://sk75ysiwrckl" path="res://Scenes/spawner.tscn" id="4_rgh2o"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rgh2o"]
+load_path = "res://.godot/imported/Powderd plains.png-7543fd8d5df6a7f085f29494da476aa2.ctex"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbw6q"]
+texture = SubResource("CompressedTexture2D_rgh2o")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+4:0/0 = 0
+4:0/0/terrain_set = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:1/0 = 0
+4:1/0/terrain_set = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+3:2/0 = 0
+3:2/0/terrain_set = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:2/0 = 0
+4:2/0/terrain_set = 0
+4:2/0/terrain = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:2/0/terrains_peering_bit/right_side = 0
+4:2/0/terrains_peering_bit/bottom_right_corner = 0
+4:2/0/terrains_peering_bit/bottom_side = 0
+4:2/0/terrains_peering_bit/bottom_left_corner = 0
+4:2/0/terrains_peering_bit/left_side = 0
+4:2/0/terrains_peering_bit/top_left_corner = 0
+4:2/0/terrains_peering_bit/top_side = 0
+4:2/0/terrains_peering_bit/top_right_corner = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+0:3/0 = 0
+0:3/0/terrain_set = 0
+1:3/0 = 0
+1:3/0/terrain_set = 0
+2:3/0 = 0
+2:3/0/terrain_set = 0
+2:3/0/terrain = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:3/0/terrains_peering_bit/bottom_side = 0
+2:3/0/terrains_peering_bit/bottom_left_corner = 0
+2:3/0/terrains_peering_bit/left_side = 0
+2:3/0/terrains_peering_bit/top_left_corner = 0
+2:3/0/terrains_peering_bit/top_side = 0
+3:3/0 = 0
+3:3/0/terrain_set = 0
+3:3/0/terrain = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:3/0/terrains_peering_bit/right_side = 0
+3:3/0/terrains_peering_bit/bottom_right_corner = 0
+3:3/0/terrains_peering_bit/bottom_side = 0
+4:3/0 = 0
+4:3/0/terrain_set = 0
+4:3/0/terrain = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:3/0/terrains_peering_bit/bottom_side = 0
+4:3/0/terrains_peering_bit/bottom_left_corner = 0
+4:3/0/terrains_peering_bit/left_side = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+0:4/0/terrain_set = 0
+0:4/0/terrain = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:4/0/terrains_peering_bit/right_side = 0
+0:4/0/terrains_peering_bit/left_side = 0
+0:4/0/terrains_peering_bit/top_left_corner = 0
+0:4/0/terrains_peering_bit/top_side = 0
+0:4/0/terrains_peering_bit/top_right_corner = 0
+1:4/0 = 0
+1:4/0/terrain_set = 0
+1:4/0/terrain = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:4/0/terrains_peering_bit/right_side = 0
+1:4/0/terrains_peering_bit/bottom_right_corner = 0
+1:4/0/terrains_peering_bit/bottom_side = 0
+1:4/0/terrains_peering_bit/bottom_left_corner = 0
+1:4/0/terrains_peering_bit/left_side = 0
+2:4/0 = 0
+2:4/0/terrain_set = 0
+2:4/0/terrain = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:4/0/terrains_peering_bit/right_side = 0
+2:4/0/terrains_peering_bit/bottom_right_corner = 0
+2:4/0/terrains_peering_bit/bottom_side = 0
+2:4/0/terrains_peering_bit/top_side = 0
+2:4/0/terrains_peering_bit/top_right_corner = 0
+3:4/0 = 0
+3:4/0/terrain_set = 0
+3:4/0/terrain = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:4/0/terrains_peering_bit/right_side = 0
+3:4/0/terrains_peering_bit/top_side = 0
+3:4/0/terrains_peering_bit/top_right_corner = 0
+4:4/0 = 0
+4:4/0/terrain_set = 0
+4:4/0/terrain = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+4:4/0/terrains_peering_bit/left_side = 0
+4:4/0/terrains_peering_bit/top_left_corner = 0
+4:4/0/terrains_peering_bit/top_side = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+0:9/0 = 0
+9:9/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_8jgkt"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 2
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.66601753, 4.9767197e-05, 0.5295401, 1)
+sources/0 = SubResource("TileSetAtlasSource_pbw6q")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xkbep"]
 size = Vector2(761, 20)
@@ -11,10 +213,15 @@ size = Vector2(761, 20)
 
 [node name="Main" type="Node2D" unique_id=864505142]
 
+[node name="Tilemap" type="TileMapLayer" parent="." unique_id=1040208300]
+tile_map_data = PackedByteArray("AADs/wIAAAAEAAAAAADt/wIAAAAEAAAAAADu/wIAAAAEAAAAAADv/wIAAAAEAAAAAADw/wIAAAAEAAAAAADx/wIAAAAEAAAAAADy/wIAAAAEAAAAAADz/wIAAAAEAAAAAAD0/wIAAAAEAAAAAAD1/wIAAAAEAAAAAAD2/wIAAAAEAAAAAAD3/wIAAAAEAAAAAAD4/wIAAAAEAAAAAAD4/wMAAAAEAAAAAAD3/wMAAAAEAAAAAAD2/wMAAAAEAAAAAAD1/wMAAAAEAAAAAAD0/wMAAAAEAAAAAADz/wMAAAAEAAAAAADy/wMAAAAEAAAAAADx/wMAAAAEAAAAAADw/wMAAAAEAAAAAADv/wMAAAAEAAAAAADu/wMAAAAEAAAAAADt/wMAAAAEAAAAAADs/wMAAAAEAAAAAAD5/wIAAAAEAAAAAAD6/wIAAAAEAAAAAAD6/wMAAAAEAAAAAAD7/wMAAAAEAAAAAAD8/wMAAAAEAAAAAAD9/wMAAAAEAAAAAAD+/wMAAAAEAAAAAAD5/wMAAAAEAAAAAAD7/wIAAAAEAAAAAAD7/wQAAAABAAQAAAD8/wQAAAABAAQAAAD9/wQAAAABAAQAAAD+/wQAAAABAAQAAAD//wQAAAABAAQAAAAAAAQAAAABAAQAAAABAAQAAAABAAQAAAACAAQAAAABAAQAAAADAAQAAAABAAQAAAD8/wIAAAAEAAAAAAD9/wIAAAAEAAAAAAD+/wIAAAAEAAAAAAD//wMAAAAEAAAAAAAAAAMAAAAEAAAAAAABAAMAAAAEAAAAAAACAAMAAAAEAAAAAAADAAMAAAAEAAAAAAAEAAMAAAACAAQAAAAEAAQAAAAEAAIAAAAFAAQAAAACAAMAAAAFAAMAAAACAAMAAAAFAAIAAAACAAMAAAAFAAEAAAACAAMAAAAFAAAAAAACAAMAAAAFAP//AAACAAMAAAAFAP7/AAACAAMAAAAFAP3/AAACAAMAAAAFAPz/AAACAAMAAAAEAAEAAAACAAQAAAAEAAIAAAACAAQAAAAEAAAAAAACAAQAAAAEAP//AAACAAQAAAAEAP7/AAACAAQAAAAEAP3/AAACAAQAAAAEAPz/AAACAAQAAADr/wMAAAAEAAAAAADq/wMAAAAEAAAAAADp/wMAAAAEAAAAAADo/wMAAAAEAAAAAADn/wMAAAACAAMAAADm/wMAAAACAAQAAADm/wIAAAACAAQAAADm/wEAAAACAAQAAADm/wAAAAACAAQAAADm////AAACAAQAAADm//7/AAACAAQAAADm//3/AAACAAQAAADm//z/AAACAAQAAADm//v/AAACAAQAAADm//r/AAACAAQAAADm//n/AAACAAQAAADn//n/AAACAAMAAADn//r/AAACAAMAAADn//v/AAACAAMAAADn//z/AAACAAMAAADn//3/AAACAAMAAADn//7/AAACAAMAAADn////AAACAAMAAADn/wAAAAACAAMAAADn/wEAAAACAAMAAADn/wIAAAACAAMAAADo/wIAAAAEAAAAAADp/wIAAAAEAAAAAADq/wIAAAAEAAAAAADr/wIAAAAEAAAAAAD//wIAAAAEAAAAAAAAAAIAAAAEAAAAAAADAAIAAAAEAAAAAAACAAIAAAAEAAAAAAABAAIAAAAEAAAAAADs////AAACAAQAAADt////AAAEAAIAAADu////AAAEAAIAAADv////AAAEAAIAAADw////AAAEAAIAAADv//7/AAABAAQAAADu//7/AAABAAQAAADt//7/AAABAAQAAADs//7/AAADAAMAAAAFAPv/AAACAAMAAAAFAPr/AAACAAMAAAAFAPn/AAACAAMAAAAFAPj/AAACAAMAAAAFAPf/AAAEAAMAAAAEAPv/AAACAAQAAAAEAPr/AAACAAQAAAAEAPn/AAACAAQAAAAEAPj/AAAEAAIAAAAEAPf/AAABAAQAAAADAPj/AAAAAAQAAAADAPf/AAABAAQAAAACAPj/AAAAAAQAAAACAPf/AAABAAQAAAABAPj/AAAAAAQAAAABAPf/AAABAAQAAAAAAPj/AAAAAAQAAAAAAPf/AAABAAQAAAD///j/AAAAAAQAAAD///f/AAABAAQAAAD+//j/AAAAAAQAAAD+//f/AAABAAQAAAD9//j/AAAAAAQAAAD9//f/AAABAAQAAAD8//j/AAAAAAQAAAD8//f/AAABAAQAAAD7//j/AAAAAAQAAAD7//f/AAABAAQAAAD6//j/AAAAAAQAAAD6//f/AAABAAQAAAD5//j/AAAAAAQAAAD5//f/AAABAAQAAAD4//j/AAAAAAQAAAD4//f/AAABAAQAAAD3//j/AAAAAAQAAAD3//f/AAABAAQAAAD2//j/AAAAAAQAAAD2//f/AAABAAQAAAD1//j/AAAAAAQAAAD1//f/AAABAAQAAAD0//j/AAAAAAQAAAD0//f/AAABAAQAAADz//j/AAAAAAQAAADz//f/AAABAAQAAADy//j/AAAAAAQAAADy//f/AAABAAQAAADx//j/AAAAAAQAAADx//f/AAABAAQAAADw//j/AAAAAAQAAADw//f/AAABAAQAAADv//j/AAAAAAQAAADv//f/AAABAAQAAADu//j/AAAAAAQAAADu//f/AAABAAQAAADt//j/AAAAAAQAAADt//f/AAABAAQAAADs//j/AAAAAAQAAADs//f/AAABAAQAAADr//j/AAAAAAQAAADr//f/AAABAAQAAADq//j/AAAAAAQAAADq//f/AAABAAQAAADp//j/AAAAAAQAAADp//f/AAABAAQAAADo//j/AAAAAAQAAADo//f/AAABAAQAAADn//j/AAAEAAIAAADn//f/AAABAAQAAADm//j/AAACAAQAAADm//f/AAADAAMAAAD4//3/AAAEAAAAAAD4//z/AAAEAAAAAAD4//v/AAAEAAAAAAD4//r/AAAEAAAAAAD4//n/AAAEAAAAAAD3//n/AAAEAAAAAAD2//n/AAAEAAAAAAD1//n/AAAEAAAAAAD0//n/AAAEAAAAAADz//n/AAAEAAAAAADy//n/AAAEAAAAAADx//n/AAAEAAAAAADw//n/AAAEAAAAAADv//n/AAAEAAAAAADu//n/AAAEAAAAAADt//n/AAAEAAAAAADs//n/AAAEAAAAAADr//n/AAAEAAAAAADq//n/AAAEAAAAAADp//n/AAAEAAAAAADo//n/AAAEAAAAAADo//r/AAAEAAAAAADo//v/AAAEAAAAAADo//z/AAAEAAAAAADo//3/AAAEAAAAAADo//7/AAAEAAAAAADo////AAAEAAAAAADo/wAAAAAEAAAAAADo/wEAAAAEAAAAAADp/wEAAAAEAAAAAADp/wAAAAAEAAAAAADp////AAAEAAAAAADp//7/AAAEAAAAAADp//3/AAAEAAAAAADp//z/AAAEAAAAAADp//v/AAAEAAAAAADp//r/AAAEAAAAAADq//r/AAAEAAAAAADq//v/AAAEAAAAAADq//z/AAAEAAAAAADq//3/AAAEAAAAAADq//7/AAAEAAAAAADq////AAAEAAAAAADq/wAAAAAEAAAAAADq/wEAAAAEAAAAAADr/wEAAAAEAAAAAADr////AAAEAAAAAADr//7/AAAEAAAAAADr//3/AAAEAAAAAADr//z/AAAEAAAAAADr//v/AAAEAAAAAADr//r/AAAEAAAAAADs//r/AAAEAAAAAADs//v/AAAEAAAAAADs//z/AAAEAAAAAADs//3/AAAEAAAAAADt//3/AAAEAAAAAADt//z/AAAEAAAAAADt//v/AAAEAAAAAADt//r/AAAEAAAAAADu//r/AAAEAAAAAADu//v/AAAEAAAAAADu//z/AAAEAAAAAADu//3/AAAEAAAAAADv//3/AAAEAAAAAADv//z/AAAEAAAAAADv//v/AAAEAAAAAADv//r/AAAEAAAAAADw//r/AAAEAAAAAADw//v/AAAEAAAAAADw//z/AAAEAAAAAADw//3/AAAEAAAAAADx//3/AAAEAAAAAADx//z/AAAEAAAAAADx//v/AAAEAAAAAADx//r/AAAEAAAAAADy//r/AAAEAAAAAADy//v/AAAEAAAAAADy//z/AAAEAAAAAADy//3/AAAEAAAAAADy//7/AAABAAQAAADx//7/AAABAAQAAADx////AAAEAAIAAADx/wAAAAAAAAQAAADw/wAAAAAAAAQAAADv/wAAAAAAAAQAAADu/wAAAAAAAAQAAADt/wAAAAAAAAQAAADs/wAAAAADAAQAAADs/wEAAAAEAAAAAADt/wEAAAAEAAAAAADu/wEAAAAEAAAAAADv/wEAAAAEAAAAAADw/wEAAAAEAAAAAADx/wEAAAAEAAAAAADy/wEAAAAEAAAAAADy/wAAAAAAAAQAAADy////AAAEAAIAAADz////AAAEAAIAAADz//7/AAABAAQAAADz//3/AAAEAAAAAADz//z/AAAEAAAAAADz//v/AAAEAAAAAADz//r/AAAEAAAAAAD0//r/AAAEAAAAAAD0//v/AAAEAAAAAAD0//z/AAAEAAAAAAD0//3/AAAEAAAAAAD0//7/AAAEAAMAAAD0////AAACAAMAAAD0/wAAAAAEAAQAAADz/wAAAAAAAAQAAADz/wEAAAAEAAAAAAD0/wEAAAAEAAAAAAD1/wEAAAAEAAAAAAD1/wAAAAAEAAAAAAD1////AAAEAAAAAAD1//7/AAAEAAAAAAD1//3/AAAEAAAAAAD1//z/AAAEAAAAAAD1//v/AAAEAAAAAAD1//r/AAAEAAAAAAD2//r/AAAEAAAAAAD2//v/AAAEAAAAAAD2//z/AAAEAAAAAAD2//3/AAAEAAAAAAD2//7/AAAEAAAAAAD2////AAAEAAAAAAD2/wAAAAAEAAAAAAD2/wEAAAAEAAAAAAD3/wEAAAAEAAAAAAD3/wAAAAAEAAAAAAD3////AAAEAAAAAAD3//7/AAAEAAAAAAD3//3/AAAEAAAAAAD3//z/AAAEAAAAAAD3//v/AAAEAAAAAAD3//r/AAAEAAAAAAD4//7/AAAEAAAAAAD4////AAAEAAAAAAD4/wAAAAAEAAAAAAD4/wEAAAAEAAAAAAD5/wEAAAAEAAAAAAD5/wAAAAAEAAAAAAD5////AAAEAAAAAAD5//7/AAAEAAAAAAD5//3/AAAEAAAAAAD5//z/AAAEAAAAAAD5//v/AAAEAAAAAAD5//r/AAAEAAAAAAD5//n/AAAEAAAAAAD6//n/AAAEAAAAAAD6//r/AAAEAAAAAAD6//v/AAAEAAAAAAD6//z/AAAEAAAAAAD6//3/AAAEAAAAAAD6//7/AAAEAAAAAAD6////AAAEAAAAAAD6/wAAAAAEAAAAAAD6/wEAAAAEAAAAAAD7/wEAAAAEAAAAAAD7/wAAAAAEAAAAAAD7////AAAEAAAAAAD7//7/AAAEAAAAAAD7//3/AAAEAAAAAAD7//z/AAAEAAAAAAD7//v/AAAEAAAAAAD7//r/AAAEAAAAAAD7//n/AAAEAAAAAAD8//n/AAAEAAAAAAD8//r/AAAEAAAAAAD8//v/AAAEAAAAAAD8//z/AAAEAAAAAAD8//3/AAAEAAAAAAD8//7/AAAEAAAAAAD8////AAAEAAAAAAD8/wAAAAAEAAAAAAD8/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wAAAAAEAAAAAAD9////AAAEAAAAAAD9//7/AAAEAAAAAAD9//3/AAAEAAAAAAD9//z/AAAEAAAAAAD9//v/AAAEAAAAAAD9//r/AAAEAAAAAAD9//n/AAAEAAAAAAD+//n/AAAEAAAAAAD+//r/AAAEAAAAAAD+//v/AAAEAAAAAAD+//z/AAAEAAAAAAD+//3/AAAEAAAAAAD+//7/AAAEAAAAAAD+////AAAEAAAAAAD+/wAAAAAEAAAAAAD+/wEAAAAEAAAAAAD//wEAAAAEAAAAAAD//wAAAAAEAAAAAAD/////AAAEAAAAAAD///7/AAAEAAAAAAD///3/AAAEAAAAAAD///z/AAAEAAAAAAD///v/AAAEAAAAAAD///r/AAAEAAAAAAD///n/AAAEAAAAAAAAAPn/AAAEAAAAAAAAAPr/AAAEAAAAAAAAAPv/AAAEAAAAAAAAAPz/AAAEAAAAAAAAAP3/AAAEAAAAAAAAAP7/AAAEAAAAAAAAAP//AAAEAAAAAAAAAAAAAAAEAAAAAAAAAAEAAAAEAAAAAAABAAEAAAAEAAAAAAABAAAAAAAEAAAAAAABAP//AAAEAAAAAAABAP7/AAAEAAAAAAABAP3/AAAEAAAAAAABAPz/AAAEAAAAAAABAPv/AAAEAAAAAAABAPr/AAAEAAAAAAABAPn/AAAEAAAAAAACAPn/AAAEAAAAAAACAPr/AAAEAAAAAAACAPv/AAAEAAAAAAACAPz/AAAEAAAAAAACAP3/AAAEAAAAAAACAP7/AAAEAAAAAAACAP//AAAEAAAAAAACAAAAAAAEAAAAAAACAAEAAAAEAAAAAAADAAEAAAAEAAAAAAADAAAAAAAEAAAAAAADAP//AAAEAAAAAAADAP7/AAAEAAAAAAADAP3/AAAEAAAAAAADAPz/AAAEAAAAAAADAPv/AAAEAAAAAAADAPr/AAAEAAAAAAADAPn/AAAEAAAAAADm/wQAAAACAAQAAADn/wQAAAAEAAIAAADo/wQAAAABAAQAAADp/wQAAAABAAQAAADq/wQAAAABAAQAAADr/wQAAAABAAQAAADs/wQAAAABAAQAAADt/wQAAAABAAQAAADu/wQAAAABAAQAAADv/wQAAAABAAQAAADw/wQAAAABAAQAAADx/wQAAAABAAQAAADy/wQAAAABAAQAAADz/wQAAAABAAQAAAD0/wQAAAABAAQAAAD1/wQAAAABAAQAAAD2/wQAAAABAAQAAAD3/wQAAAABAAQAAAD4/wQAAAABAAQAAAD5/wQAAAABAAQAAAD6/wQAAAABAAQAAAAFAAUAAAAEAAQAAAAEAAUAAAAAAAQAAAADAAUAAAAAAAQAAAACAAUAAAAAAAQAAAABAAUAAAAAAAQAAAAAAAUAAAAAAAQAAAD//wUAAAAAAAQAAAD+/wUAAAAAAAQAAAD9/wUAAAAAAAQAAAD8/wUAAAAAAAQAAAD7/wUAAAAAAAQAAAD6/wUAAAAAAAQAAAD5/wUAAAAAAAQAAAD4/wUAAAAAAAQAAAD3/wUAAAAAAAQAAAD2/wUAAAAAAAQAAAD1/wUAAAAAAAQAAAD0/wUAAAAAAAQAAADz/wUAAAAAAAQAAADy/wUAAAAAAAQAAADx/wUAAAAAAAQAAADw/wUAAAAAAAQAAADv/wUAAAAAAAQAAADu/wUAAAAAAAQAAADt/wUAAAAAAAQAAADs/wUAAAAAAAQAAADr/wUAAAAAAAQAAADq/wUAAAAAAAQAAADp/wUAAAAAAAQAAADo/wUAAAAAAAQAAADn/wUAAAAAAAQAAADm/wUAAAADAAQAAADr/wAAAAAEAAAAAADw//7/AAABAAQAAAA=")
+tile_set = SubResource("TileSet_8jgkt")
+
 [node name="Node" type="Node" parent="." unique_id=1279804092]
 script = ExtResource("1_kln2b")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1169430917]
+visible = false
 position = Vector2(66, 66)
 scale = Vector2(1.331172, 1)
 
@@ -32,6 +239,7 @@ shape = SubResource("RectangleShape2D_xkbep")
 position = Vector2(-475, 20)
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1901496217]
+visible = false
 position = Vector2(136, -9)
 scale = Vector2(3.2777722, -11.164481)
 
@@ -46,6 +254,7 @@ metadata/_edit_use_anchors_ = true
 shape = SubResource("RectangleShape2D_8jgkt")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1464530767]
+visible = false
 position = Vector2(-248, -134)
 scale = Vector2(3.2777722, -11.164481)
 
@@ -60,6 +269,7 @@ metadata/_edit_use_anchors_ = true
 shape = SubResource("RectangleShape2D_8jgkt")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=731749853]
+visible = false
 position = Vector2(-719, -1)
 scale = Vector2(3.2777722, -11.164481)
 
@@ -74,4 +284,8 @@ metadata/_edit_use_anchors_ = true
 shape = SubResource("RectangleShape2D_8jgkt")
 
 [node name="Enemy" parent="." unique_id=728651796 instance=ExtResource("2_idj7w")]
-position = Vector2(77, 83)
+position = Vector2(55, -91)
+
+[node name="Spawner" parent="." unique_id=2146256148 instance=ExtResource("4_rgh2o")]
+unique_name_in_owner = true
+position = Vector2(-255, -156)

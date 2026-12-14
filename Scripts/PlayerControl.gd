@@ -59,7 +59,7 @@ var dashs_left : int = dash_deffault_amount
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("Left", "Right")
-	print(velocity.x, $".".scale)
+	print("Player: ", GameState.health, " ", velocity, scale)
 
 	RELOADER()
 	GRAVITY(delta)
@@ -184,5 +184,4 @@ func ENEMY_TRAKING():
 		$"Player Shape".play("ATTACK")
 		for body in $"Attack Area".get_overlapping_bodies():
 			if body.is_in_group("Enemys"):
-				print("Enemy is inside the attack area")
 				body.DAMAGE(enemy_damage)

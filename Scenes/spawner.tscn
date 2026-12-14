@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://sk75ysiwrckl"]
+
+[ext_resource type="Script" uid="uid://88so707mbrn0" path="res://Scripts/Spawner.gd" id="1_2bop2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8jgkt"]
+
+[node name="Spawner" type="Node2D" unique_id=2146256148 groups=["spawner"]]
+script = ExtResource("1_2bop2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=825987451]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=722835873]
+shape = SubResource("RectangleShape2D_8jgkt")

@@ -2,6 +2,8 @@ extends Node
 
 
 @onready var label_health: Label = $"../Player/CanvasLayer/Control/VBoxContainer/Health"
+@onready var player : CharacterBody2D = $"../Player"
+@onready var powder : CharacterBody2D = $"../Enemy"
 
 
 

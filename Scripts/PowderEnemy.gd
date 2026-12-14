@@ -2,6 +2,13 @@ extends CharacterBody2D
 
 @onready var looking_area: Area2D = $"Looking Area"
 @onready var attacking_area: Area2D = $"Attacking Area"
+@onready var spawner = get_tree().get_first_node_in_group("spawner")
+
+
+
+var dead := false
+var generation: int = 0
+@export var max_generation: int = 2
 
 @export_category("Movement")
 @export var walk_speed:float = 30.0
@@ -18,11 +25,27 @@ var health:int = health_deffault_amount
 
 
 func _physics_process(delta: float) -> void:
+	velocity += get_gravity() * delta
+	print("Powder: ", health, " ", scale, velocity)
 	TARGET_FINDING()
 	MOVEMENT()
 	DEATH_HANDELING()
 	PLAYER_TRACKING()
+	ANIMATIONS()
+	FLIP()
 
+
+func ANIMATIONS():
+	if velocity.x == 0.0:
+		$SHAPE.play("IDEL")
+	if velocity.x > 0.0 or velocity.x < 0.0:
+		$SHAPE.play("RUN and WALK")
+
+func FLIP():
+	if velocity.x < 0:
+		scale.x = scale.y
+	elif velocity.x > 0:
+		scale.x = -1 * scale.y
 
 func PLAYER_TRACKING():
 	var player_found := false
@@ -63,10 +86,16 @@ func DEATH_HANDELING():
 		DEATH()
 
 func DEATH():
+#	if dead:
+#		return
+#	dead = true
+#	if spawner:
+#		spawner.spawn_random(2)
+	GameState.spawn_random_enemy()
 	queue_free()
 
 func _on_attacking_area_body_entered(body: Node2D) -> void:
-	var player = get_node("/root/Main/Player")
+	var player = get_node("../Player")
 	if body == player:
 		player.DAMAGE()
 		GameState.EDIT_HEALTH(player_damage)
