@@ -148,10 +148,10 @@ animations = [{
 [sub_resource type="BoxMesh" id="BoxMesh_8jgkt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8jgkt"]
-size = Vector2(9, 34)
+size = Vector2(11.5, 51)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jw8d"]
-size = Vector2(44, 46)
+size = Vector2(44, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=1239678060 groups=["Player"]]
 collision_mask = 2
@@ -159,10 +159,10 @@ script = ExtResource("1_xkbep")
 dash_curve = SubResource("Curve_v34bc")
 
 [node name="Player Shape" type="AnimatedSprite2D" parent="." unique_id=620055373]
-position = Vector2(-0.9999999, -8)
-scale = Vector2(0.8125, 0.8125)
+position = Vector2(3.2499995, -16.499998)
+scale = Vector2(1.078125, 1.078125)
 sprite_frames = SubResource("SpriteFrames_8jgkt")
-animation = &"DASH"
+animation = &"IDEL"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1686218597]
 zoom = Vector2(2.5, 2.5)
@@ -178,14 +178,14 @@ scale = Vector2(20, 36)
 mesh = SubResource("BoxMesh_8jgkt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1926032383]
-position = Vector2(-1.5, 1)
+position = Vector2(3.25, -7.5)
 shape = SubResource("RectangleShape2D_8jgkt")
 
 [node name="Attack Area" type="Area2D" parent="." unique_id=790865363]
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Area" unique_id=405073157]
-position = Vector2(21, -5)
+position = Vector2(21, -14)
 shape = SubResource("RectangleShape2D_3jw8d")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1179266322]
