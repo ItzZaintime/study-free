@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="StudyFree"
-run/main_scene="uid://dgpxpyifqapno"
+run/main_scene="uid://c7xdtf6fqebt7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dt03w5c2t3ftd" path="res://Textures/Charecters/Player/RUN.png" id="2_v34bc"]
 [ext_resource type="Texture2D" uid="uid://bef74t51ooht6" path="res://Textures/Charecters/Player/ATTACK.png" id="2_x2toq"]
 [ext_resource type="Texture2D" uid="uid://ewhjhetgkel0" path="res://Textures/Charecters/Player/DASH.png" id="3_bsxfi"]
+[ext_resource type="Texture2D" uid="uid://bt3is3bdvk2g6" path="res://Textures/Charecters/Player/WallSlide fliped.png" id="6_iis6s"]
+[ext_resource type="Texture2D" uid="uid://bq0847stnxbhm" path="res://Textures/Charecters/Player/Sword hit.png" id="6_wfvwv"]
 
 [sub_resource type="Curve" id="Curve_v34bc"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7401575), -1.1257827, 0.0, 0, 0]
@@ -143,6 +145,57 @@ animations = [{
 "loop": 0,
 "name": &"RUN",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_iis6s")
+}],
+"loop": 1,
+"name": &"WallSlide",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oqdg"]
+atlas = ExtResource("6_wfvwv")
+region = Rect2(0, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g75gf"]
+atlas = ExtResource("6_wfvwv")
+region = Rect2(32, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yff5u"]
+atlas = ExtResource("6_wfvwv")
+region = Rect2(64, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f08f0"]
+atlas = ExtResource("6_wfvwv")
+region = Rect2(96, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3htik"]
+atlas = ExtResource("6_wfvwv")
+region = Rect2(128, 0, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rn8pg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7oqdg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g75gf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yff5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f08f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3htik")
+}],
+"loop": 0,
+"name": &"SWORD HIT",
+"speed": 19.0
 }]
 
 [sub_resource type="BoxMesh" id="BoxMesh_8jgkt"]
@@ -151,7 +204,7 @@ animations = [{
 size = Vector2(11.5, 51)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3jw8d"]
-size = Vector2(44, 64)
+size = Vector2(94, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=1239678060 groups=["Player"]]
 collision_mask = 2
@@ -162,7 +215,14 @@ dash_curve = SubResource("Curve_v34bc")
 position = Vector2(3.2499995, -16.499998)
 scale = Vector2(1.078125, 1.078125)
 sprite_frames = SubResource("SpriteFrames_8jgkt")
-animation = &"IDEL"
+animation = &"WallSlide"
+
+[node name="Sword" type="AnimatedSprite2D" parent="." unique_id=953224763]
+position = Vector2(52.61313, -12.205324)
+rotation = 0.06292073
+scale = Vector2(2.184923, 0.9002003)
+sprite_frames = SubResource("SpriteFrames_rn8pg")
+animation = &"SWORD HIT"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1686218597]
 zoom = Vector2(2.5, 2.5)
@@ -185,7 +245,7 @@ shape = SubResource("RectangleShape2D_8jgkt")
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Area" unique_id=405073157]
-position = Vector2(21, -14)
+position = Vector2(46, -14)
 shape = SubResource("RectangleShape2D_3jw8d")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1179266322]

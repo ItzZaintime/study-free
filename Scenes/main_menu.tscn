@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://c7xdtf6fqebt7"]
+
+[ext_resource type="Script" uid="uid://csql1pajbuaeq" path="res://Scenes/Main Menu.gd" id="1_28flt"]
+[ext_resource type="Texture2D" uid="uid://b6lrn7t4rkaik" path="res://Textures/Fotos/main menu pic.png" id="2_48xlc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48xlc"]
+bg_color = Color(0.7137182, 0.71371865, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ehe0"]
+bg_color = Color(0.007843138, 0, 0, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ce3w2"]
+bg_color = Color(0.3723479, 0.37234762, 9.62615e-08, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28flt"]
+bg_color = Color(0.39106372, 5.8358535e-07, 2.1658838e-07, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opfnp"]
+bg_color = Color(0.2154918, 2.45166e-07, 4.813075e-08, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[node name="Main Menu" type="Control" unique_id=761616476]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28flt")
+
+[node name="MainMenuPic" type="Sprite2D" parent="." unique_id=89230082]
+position = Vector2(577.9531, 322.5)
+scale = Vector2(10.140625, 10.140625)
+texture = ExtResource("2_48xlc")
+
+[node name="Start Button" type="Button" parent="." unique_id=720345006]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 332.0
+offset_right = 914.0
+offset_bottom = 635.0
+pivot_offset = Vector2(152, 73)
+theme_override_font_sizes/font_size = 139
+theme_override_styles/normal = SubResource("StyleBoxFlat_48xlc")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ce3w2")
+action_mode = 0
+text = "Survive"
+icon_alignment = 1
+
+[node name="Quit Button" type="Button" parent="." unique_id=2022013041]
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 0
+offset_left = 924.0
+offset_top = 547.0
+offset_right = 1154.0
+offset_bottom = 633.0
+pivot_offset = Vector2(156, -245)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/normal = SubResource("StyleBoxFlat_28flt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_n45e2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_opfnp")
+action_mode = 0
+text = "Quit"
+icon_alignment = 1
+
+[connection signal="pressed" from="Start Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Quit Button" to="." method="_on_quit_button_pressed"]

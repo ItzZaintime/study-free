@@ -55,19 +55,35 @@ var dashs_left : int = dash_deffault_amount
 @export var gravity = 50.0
 @export var wall_slide_speed = 1.0
 
+@export_category("Knockback")
+@export var knockback_force : float = 400.0
+@export var knockback_up : float = -250.0
+@export var knockback_time : float = 0.2
+var knockback_timer : float = 0.0
 
+
+
+func _ready() -> void:
+	GameState.health = GameState.player_deffault_health
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("Left", "Right")
-	print("Player: ", GameState.health, " ", velocity, scale)
 
 	RELOADER()
 	GRAVITY(delta)
-	MOVEMENT(delta, direction)
-	DASH(delta, direction)
+
+	if knockback_timer > 0.0:
+		knockback_timer -= delta
+		# no MOVEMENT, no DASH, no FLIP. Player fly free.
+	else:
+		if not is_attacking:
+			MOVEMENT(delta, direction)
+			DASH(delta, direction)
+
+		FLIP()
+
 	DEATH_HANDELING()
 	ENEMY_TRAKING()
-	FLIP()
 	ANIMATIONS()
 
 	move_and_slide()
@@ -80,13 +96,21 @@ func ANIMATIONS():
 	if velocity.x > 0 or velocity.x < 0 and not is_attacking and not is_walking and not is_dashing:
 		if not is_attacking:
 			$"Player Shape".play("RUN")
+
+	if not is_attacking:
+		$"Sword".visible = false
+	else:
+		$"Sword".visible = true
+
 	if Input.is_action_just_pressed("Attack"):
-		is_attacking = true
-		$"Player Shape".play("ATTACK")
-		await get_tree().create_timer(0.5).timeout
-		is_attacking = false
+		pass
+
 	if is_dashing:
 		$"Player Shape".play("DASH")
+
+
+	if is_on_wall() and not is_on_floor() and velocity.y > 0:
+		$"Player Shape".play("WallSlide")
 
 func FLIP_HANDELING():
 	if velocity.x > 0:
@@ -167,21 +191,30 @@ func DASH(D, D2):
 			velocity.x = dash_direction * dash_speed * dash_curve.sample(current_distance / dash_max_destance)
 			velocity.y = 0
 
-func DAMAGE():
+func DAMAGE(from_pos: Vector2 = Vector2.ZERO):
 	health -= damage
+	# enemy on right -> push left. enemy on left -> push right
+	var dir : float = sign(global_position.x - from_pos.x)
+	if dir == 0:
+		dir = 1.0
+	velocity = Vector2(dir * knockback_force, knockback_up)
+	knockback_timer = knockback_time
+	is_dashing = false
 
 func DEATH_HANDELING():
 	if health <= 0:
 		DEATH()
 
 func DEATH():
-	get_tree().quit()
-	pass
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 func ENEMY_TRAKING():
-	if Input.is_action_just_pressed("Attack"):
+	if Input.is_action_just_pressed("Attack") and not is_dashing and not is_attacking:
+		$Sword.play("SWORD HIT")
 		is_attacking = true
-		$"Player Shape".play("ATTACK")
+		velocity.x = 0.0
+		await get_tree().create_timer(0.2).timeout
+		is_attacking = false
 		for body in $"Attack Area".get_overlapping_bodies():
 			if body.is_in_group("Enemys"):
 				body.DAMAGE(enemy_damage)
