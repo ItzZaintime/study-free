@@ -6,12 +6,6 @@ extends CharacterBody2D
 
 
 
-
-@export_category("Spawn")
-var dead := false
-var generation: int = 0
-@export var max_generation: int = 2
-
 @export_category("Movement")
 @export var walk_speed:float = 30.0
 @export var run_speed:float = 80.0
@@ -21,7 +15,7 @@ var direction: int = 1
 var target: Node2D = null
 
 @export_category("Damage and Health")
-@export var health_deffault_amount = 2
+@export var health_deffault_amount = 1
 @export var player_damage:int = -1
 var health:int = health_deffault_amount
 
@@ -88,11 +82,6 @@ func DEATH_HANDELING():
 		DEATH()
 
 func DEATH():
-	if dead:
-		return
-	dead = true
-	GameState.spawn_random_enemy(generation, 1, 1, max_generation)
-
 	queue_free()
 
 func _on_attacking_area_body_entered(body: Node2D) -> void:

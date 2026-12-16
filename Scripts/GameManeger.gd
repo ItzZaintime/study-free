@@ -15,10 +15,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	update_health_Label()
-	pass
-
-func update_health_Label():
-	label_health.text = str(GameState.health)
+	$"../Player"/CanvasLayer/Control/Timer.text = GameState.set_timer(0.0)
 	pass

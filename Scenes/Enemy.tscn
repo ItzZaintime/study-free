@@ -72,6 +72,7 @@ size = Vector2(27, 10)
 scale = Vector2(1.3779945, 1.3779945)
 collision_mask = 2
 script = ExtResource("1_m1htj")
+health_deffault_amount = 1
 
 [node name="SHAPE" type="AnimatedSprite2D" parent="." unique_id=246982834]
 sprite_frames = SubResource("SpriteFrames_8jgkt")

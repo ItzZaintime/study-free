@@ -112,6 +112,13 @@ func ANIMATIONS():
 	if is_on_wall() and not is_on_floor() and velocity.y > 0:
 		$"Player Shape".play("WallSlide")
 
+	if GameState.health == 1:
+		$CanvasLayer/Control/Health.play("1hp")
+	elif GameState.health == 2:
+		$CanvasLayer/Control/Health.play("2hp")
+	elif GameState.health == 3:
+		$CanvasLayer/Control/Health.play("3hp")
+
 func FLIP_HANDELING():
 	if velocity.x > 0:
 		looking_right = true
@@ -206,6 +213,8 @@ func DEATH_HANDELING():
 		DEATH()
 
 func DEATH():
+	GameState.timer = 0.0
+	is_attacking = true
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 func ENEMY_TRAKING():
